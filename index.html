@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 核心：手机端适配，禁止缩放 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>延迟跳小人</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #f5f5f5;
+            font-family: sans-serif;
+            padding: 20px;
+        }
+        /* 按钮样式：手机端大按钮，好点击 */
+        #jumpBtn {
+            width: 200px;
+            height: 80px;
+            font-size: 24px;
+            background-color: #4285F4;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            margin-bottom: 100px;
+            transition: all 0.2s;
+            touch-action: manipulation; /* 禁止手机端双击缩放 */
+        }
+        /* 按钮按下/置灰样式 */
+        #jumpBtn:disabled {
+            background-color: #90a4ae;
+            cursor: not-allowed;
+            transform: scale(0.98);
+        }
+        #jumpBtn:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+        /* 小人样式：简单可爱，手机端醒目 */
+        #man {
+            width: 80px;
+            height: 80px;
+            background-color: #FFC107;
+            border-radius: 50% 50% 30% 30%;
+            position: relative;
+            transition: transform 0.5s ease;
+        }
+        /* 小人的眼睛，增加萌感 */
+        #man::before, #man::after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            width: 12px;
+            height: 12px;
+            background-color: #333;
+            border-radius: 50%;
+        }
+        #man::before {
+            left: 20px;
+        }
+        #man::after {
+            right: 20px;
+        }
+        /* 跳起的动画样式：向上跳50px，然后落下 */
+        .jump {
+            transform: translateY(-50px);
+        }
+        /* 延迟提示文字：手机端小字体，不突兀 */
+        #tip {
+            margin-top: 50px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 点击按钮 -->
+    <button id="jumpBtn">点击让我跳</button>
+    <!-- 小人 -->
+    <div id="man"></div>
+    <!-- 延迟提示 -->
+    <div id="tip">点击后延迟50-60ms跳起（模拟网络延迟）</div>
+
+    <script>
+        // 获取页面元素
+        const jumpBtn = document.getElementById('jumpBtn');
+        const man = document.getElementById('man');
+
+        // 按钮点击事件
+        jumpBtn.addEventListener('click', () => {
+            // 1. 按钮置灰，防止延迟期间重复点击
+            jumpBtn.disabled = true;
+            // 2. 生成50-60ms的随机延迟（核心：模拟网络波动）
+            const delay = Math.floor(Math.random() * 11) + 50; 
+            // 3. 延迟后执行跳起逻辑
+            setTimeout(() => {
+                // 添加跳起样式
+                man.classList.add('jump');
+                // 跳起动画结束后，移除样式让小人落下（0.5s是动画时长，和CSS对应）
+                setTimeout(() => {
+                    man.classList.remove('jump');
+                    // 小人落下后，恢复按钮可点击
+                    jumpBtn.disabled = false;
+                }, 500);
+            }, delay);
+        });
+    </script>
+</body>
+</html>
