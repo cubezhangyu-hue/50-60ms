@@ -86,8 +86,8 @@
     <button id="jumpBtn">点击让我跳</button>
     <!-- 小人 -->
     <div id="man"></div>
-    <!-- 延迟提示 -->
-    <div id="tip">点击后延迟50-60ms跳起（模拟网络延迟）</div>
+    <!-- 延迟提示文字同步修改 -->
+    <div id="tip">点击后延迟30-40ms跳起（模拟网络延迟）</div>
 
     <script>
         // 获取页面元素
@@ -98,8 +98,8 @@
         jumpBtn.addEventListener('click', () => {
             // 1. 按钮置灰，防止延迟期间重复点击
             jumpBtn.disabled = true;
-            // 2. 生成50-60ms的随机延迟（核心：模拟网络波动）
-            const delay = Math.floor(Math.random() * 11) + 50; 
+            // 2. 生成30-40ms的随机延迟（核心修改点）
+            const delay = Math.floor(Math.random() * 11) + 30; 
             // 3. 延迟后执行跳起逻辑
             setTimeout(() => {
                 // 添加跳起样式
